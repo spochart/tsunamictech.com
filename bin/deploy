@@ -1,0 +1,13 @@
+#!/bin/bash
+
+set -e
+
+HOST="$1"
+SRC="../dist/"
+DEST="/var/www/tsunamictech.com/"
+
+pnpm build
+
+rsync -avz --delete "$SRC" "$HOST:$DEST"
+
+echo "Deployment completed from $SRC to $HOST in $DEST!"

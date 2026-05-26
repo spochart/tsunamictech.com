@@ -28,7 +28,13 @@ export default defineConfig({
 	integrations: [
 		expressiveCode(expressiveCodeOptions),
 		icon(),
-		sitemap(),
+		sitemap({
+			filter: (page) => {
+				const url = new URL(page);
+
+				return !["/posts/", "/tags/"].includes(url.pathname);
+			},
+		}),
 		mdx(),
 		robotsTxt(),
 		webmanifest({

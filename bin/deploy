@@ -3,7 +3,7 @@
 set -e
 
 HOST="$1"
-SRC="../dist/"
+SRC="dist/"
 DEST="/var/www/tsunamictech.com/"
 
 pnpm build
